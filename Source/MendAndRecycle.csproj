@@ -1,20 +1,26 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <TargetFramework>net472</TargetFramework>
+        <TargetFrameworks>net472;net10.0</TargetFrameworks>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-        <OutputPath>..\Assemblies\</OutputPath>
+        <GenerateDependencyFile>false</GenerateDependencyFile>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
         <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
         <DebugType>None</DebugType>
     </PropertyGroup>
-    <ItemGroup>
-        <PackageReference Include="Krafs.Rimworld.Ref">
-            <Version>1.6.4633</Version>
-        </PackageReference>
-        <PackageReference Include="Lib.Harmony" ExcludeAssets="runtime">
-            <Version>2.4.1</Version>
-        </PackageReference>
+    <PropertyGroup Condition="'$(TargetFramework)' == 'net472'">
+        <OutputPath>..\1.6\Assemblies\</OutputPath>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+        <OutputPath>..\1.7\Assemblies\</OutputPath>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4633" />
+        <PackageReference Include="Lib.Harmony" Version="2.4.1" ExcludeAssets="runtime" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
+        <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" ExcludeAssets="runtime" />
     </ItemGroup>
 </Project>
