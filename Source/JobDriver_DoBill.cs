@@ -59,10 +59,6 @@ namespace MendAndRecycle
             yield return Toils_Reserve.Reserve(IngredientPlaceCellInd, 1);
             yield return Toils_Haul.CarryHauledThingToCell(IngredientPlaceCellInd);
             yield return Toils_Haul.PlaceHauledThingInCell(IngredientPlaceCellInd, null, false);
-
-            yield return Toils_Reserve.Release(IngredientInd);
-            yield return Toils_Reserve.Release(IngredientPlaceCellInd);
-            yield return Toils_Reserve.Release(BillGiverInd);
         }
 
         protected abstract Toil DoBill ();
